@@ -443,10 +443,10 @@ test('required trust statements are visible', async ({ page }) => {
   await expect(footerLanguage).toHaveAttribute('lang', 'zh-CN')
 })
 
-test('header links to the 996.ninja project', async ({ page }) => {
+test('header links to the 996 Ninja project', async ({ page }) => {
   for (const [path, label] of [
-    ['/', '996.ninja — Opens in a new tab'],
-    ['/zh/', '996.ninja — 将在新标签页中打开'],
+    ['/', '996 Ninja — Opens in a new tab'],
+    ['/zh/', '996 Ninja — 将在新标签页中打开'],
   ] as const) {
     await page.goto(path)
     const projectLink = page.locator('.site-header').getByRole('link', { name: label, exact: true })

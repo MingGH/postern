@@ -5,7 +5,7 @@ const en = {
     crypto: 'Cryptography',
     faq: 'FAQ',
     source: 'Source',
-    otherProject: '996.ninja',
+    otherProject: '996 Ninja',
     privacy: 'Privacy',
     switchLanguage: '中文',
     switchLanguageAria: 'Switch language to Simplified Chinese',
