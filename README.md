@@ -202,8 +202,8 @@ To use an installed Google Chrome instead: `PLAYWRIGHT_CHANNEL=chrome pnpm exec 
 The Playwright config starts its own preview server (port `4180`, overridable
 with `E2E_PORT`) and reuses one if already running.
 
-Latest verification: `docs/qa-report.md` — 58 unit tests, 17 E2E tests,
-0 Axe WCAG A/AA violations, no horizontal overflow at 390/768/1440 px in
+Latest verification: `docs/qa-report.md` — 58 unit tests, 18 E2E tests,
+0 Axe WCAG A/AA violations, no horizontal overflow at 390/768/1024/1440 px in
 either language, and no external requests or cookies during a full passphrase
 round trip. The 4 remaining lint messages are advisory React Compiler hints,
 not errors.

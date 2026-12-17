@@ -443,6 +443,19 @@ test('required trust statements are visible', async ({ page }) => {
   await expect(footerLanguage).toHaveAttribute('lang', 'zh-CN')
 })
 
+test('header links to the 996.ninja project', async ({ page }) => {
+  for (const [path, label] of [
+    ['/', '996.ninja — Opens in a new tab'],
+    ['/zh/', '996.ninja — 将在新标签页中打开'],
+  ] as const) {
+    await page.goto(path)
+    const projectLink = page.locator('.site-header').getByRole('link', { name: label, exact: true })
+    await expect(projectLink).toHaveAttribute('href', 'https://996.ninja/')
+    await expect(projectLink).toHaveAttribute('target', '_blank')
+    await expect(projectLink).toHaveAttribute('rel', 'noopener noreferrer')
+  }
+})
+
 test('prerendered pages carry per-locale SEO, JSON-LD and discoverability files', async ({
   request,
 }) => {
@@ -507,7 +520,7 @@ test('accessibility: axe finds no WCAG A/AA violations on EN, ZH and key dialog'
 })
 
 test('responsive layouts do not overflow horizontally', async ({ page }) => {
-  for (const width of [390, 768, 1440]) {
+  for (const width of [390, 768, 1024, 1440]) {
     await page.setViewportSize({ width, height: width === 1440 ? 1050 : 900 })
     for (const path of ['/', '/zh/']) {
       await page.goto(path)

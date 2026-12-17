@@ -7,6 +7,7 @@ const zh = {
     crypto: '密码学',
     faq: '常见问题',
     source: '源码',
+    otherProject: '996.ninja',
     privacy: '隐私',
     switchLanguage: 'English',
     switchLanguageAria: '切换语言为英文',

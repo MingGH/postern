@@ -463,6 +463,21 @@ h4 {
   transform: scaleX(1);
 }
 
+.site-header__nav .site-header__project {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.site-header__project svg {
+  color: var(--orange-strong);
+  transition: transform 0.2s var(--ease);
+}
+
+.site-header__project:hover svg {
+  transform: translate(2px, -2px);
+}
+
 .site-header__actions {
   display: flex;
   align-items: center;

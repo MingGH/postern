@@ -1,4 +1,4 @@
-import { Languages } from 'lucide-react'
+import { ExternalLink, Languages } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { LOCALE_META, otherLocale, localePath, SITE, type Locale } from '../config'
 import { GithubMark } from './icons/GithubMark'
@@ -26,6 +26,16 @@ export function Header({ locale }: { locale: Locale }) {
           <a href="#how-it-works">{t('nav.how')}</a>
           <a href="#cryptography">{t('nav.crypto')}</a>
           <a href="#faq">{t('nav.faq')}</a>
+          <a
+            className="site-header__project"
+            href="https://996.ninja/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${t('nav.otherProject')} — ${t('common.externalOpensNewTab')}`}
+          >
+            <span>{t('nav.otherProject')}</span>
+            <ExternalLink size={13} strokeWidth={2} aria-hidden="true" />
+          </a>
         </nav>
 
         <div className="site-header__actions">
