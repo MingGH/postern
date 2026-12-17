@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "description": "Free, open-source, browser-only file encryption with post-quantum hybrid keys or a passphrase.",
   "license": "MIT",
-  "homepage": "https://waxwing.pages.dev/",
+  "homepage": "https://waxwing.996.ninja/",
   "repository": {
     "type": "git",
     "url": "https://github.com/MingGH/postern.git"

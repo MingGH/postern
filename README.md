@@ -12,10 +12,9 @@ Worker on your device — there is no upload endpoint.
 - **No Umami tracking** — no analytics, cookies, accounts or telemetry of any kind
 - **Hosted on Cloudflare Pages** as a static site
 
-> The checked-in site URL (`https://waxwing.pages.dev`) is a placeholder; set
-> `VITE_SITE_URL` to the real deployment origin. GitHub links default to
-> `https://github.com/MingGH/postern` and can be overridden with
-> `VITE_GITHUB_URL`.
+> Public production defaults live in `.env.production`:
+> `https://waxwing.996.ninja` and `https://github.com/MingGH/postern`. Override
+> `VITE_SITE_URL` or `VITE_GITHUB_URL` for another deployment origin or fork.
 
 ![Waxwing landing page](docs/screenshot-hero-en.png)
 
@@ -84,12 +83,13 @@ pnpm preview      # preview the production build
 
 ### Configuration
 
-Copy `.env.example` to `.env.local` (or set the variables in your CI/build
-environment):
+Public production defaults live in `.env.production`. Copy `.env.example` to
+`.env.local` to override them for local development, or set the variables in
+your CI/build environment:
 
-| Variable | Purpose | Checked-in fallback |
+| Variable | Purpose | Production default |
 | --- | --- | --- |
-| `VITE_SITE_URL` | Canonical origin without trailing slash — used for canonical links, Open Graph, JSON-LD, sitemap, robots and `llms*.txt` | `https://waxwing.pages.dev` |
+| `VITE_SITE_URL` | Canonical origin without trailing slash — used for canonical links, Open Graph, JSON-LD, sitemap, robots and `llms*.txt` | `https://waxwing.996.ninja` |
 | `VITE_GITHUB_URL` | “Source on GitHub” links and JSON-LD `sameAs` | `https://github.com/MingGH/postern` |
 
 The prerender script also rewrites the copied `robots.txt`, `sitemap.xml`,
@@ -104,9 +104,9 @@ images. The brand source can rebuild them with
 1. Push this directory to a GitHub repository.
 2. Cloudflare Dashboard → Workers & Pages → Create → Pages → Connect to Git.
 3. Build command: `pnpm build`. Build output directory: `dist`.
-4. Set `NODE_VERSION=22` (or another version matching the engine range) and
-   `VITE_SITE_URL=https://your-domain`. `VITE_GITHUB_URL` already defaults to
-   `https://github.com/MingGH/postern`; override it only for a fork.
+4. Set `NODE_VERSION=22` (or another version matching the engine range). The
+   checked-in `.env.production` already sets the production domain and
+   repository; override `VITE_SITE_URL` or `VITE_GITHUB_URL` only for a fork.
 5. No Functions, bindings or environment secrets are needed.
 
 `public/_headers` is picked up by Cloudflare Pages. It sets a strict CSP

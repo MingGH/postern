@@ -20,10 +20,11 @@ dist-ssr/
 .wrangler/
 .dev.vars*
 
-# Local environment files (keep the checked-in example)
+# Local environment files (keep the public production defaults and example)
 .env
 .env.*
 !.env.example
+!.env.production
 *.local
 
 # Playwright artifacts
