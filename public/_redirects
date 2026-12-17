@@ -1,0 +1,3 @@
+# Keep the language switch URLs tidy and give /zh a single canonical form.
+/zh /zh/ 301
+/en / 301

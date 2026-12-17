@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Waxwing XML sitemap (placeholder production domain: https://waxwing.pages.dev).
+
+  If Waxwing moves to a custom domain, replace every https://waxwing.pages.dev
+  occurrence below (in <loc> and in each xhtml:link href), and update
+  public/robots.txt, public/llms.txt, public/llms-full.txt to match.
+  Keep the paths: English at /, Simplified Chinese at /zh/.
+  lastmod is the content-review date; update it when page copy materially changes.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://waxwing.pages.dev/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://waxwing.pages.dev/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://waxwing.pages.dev/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://waxwing.pages.dev/"/>
+  </url>
+  <url>
+    <loc>https://waxwing.pages.dev/zh/</loc>
+    <lastmod>2026-12-16</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://waxwing.pages.dev/"/>
+    <xhtml:link rel="alternate" hreflang="zh-CN" href="https://waxwing.pages.dev/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://waxwing.pages.dev/"/>
+  </url>
+</urlset>

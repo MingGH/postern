@@ -1,0 +1,31 @@
+{
+  "name": "Waxwing",
+  "short_name": "Waxwing",
+  "description": "Free, open-source, browser-only file encryption. Seal files with a passphrase or a post-quantum hybrid public key; files are encrypted on your device and never uploaded.",
+  "lang": "en",
+  "dir": "ltr",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#F4F0E4",
+  "theme_color": "#14473B",
+  "categories": ["security", "utilities", "productivity"],
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "related_applications": [],
+  "prefer_related_applications": false
+}

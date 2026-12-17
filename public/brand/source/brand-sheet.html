@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Waxwing — brand sheet</title>
+<style>
+@font-face{font-family:'Instrument Serif';src:url('../../../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2') format('woff2');font-weight:400;font-style:normal;font-display:block}
+@font-face{font-family:'Instrument Serif';src:url('../../../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:block}
+@font-face{font-family:'Manrope';src:url('../../../node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2') format('woff2');font-weight:200 800;font-style:normal;font-display:block}
+:root{--paper:#F4F0E4;--paperL:#FBF8EF;--ink:#14201C;--forest:#14473B;--pine:#0C2B24;--lime:#D9F36F;--tang:#F27649}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1600px;height:1200px;overflow:hidden}
+body{background:var(--paper);color:var(--ink);font-family:'Manrope',sans-serif;position:relative}
+.sheet{position:relative;width:1600px;height:1200px;overflow:hidden;padding:48px 64px 36px;display:flex;flex-direction:column}
+.sheet::before{content:'';position:absolute;inset:0;background:radial-gradient(1000px 600px at 15% 0%,rgba(255,252,242,.65),transparent 65%);pointer-events:none}
+.grain{position:absolute;inset:0;background:url('grain.png');background-size:256px;opacity:.45;pointer-events:none;z-index:9}
+header{display:flex;align-items:center;justify-content:space-between;padding-bottom:22px;border-bottom:1px solid rgba(20,32,28,.18);position:relative;z-index:2}
+.brand{display:flex;align-items:center;gap:14px}
+.brand svg{width:52px;height:52px;display:block}
+.brand .wm{font-family:'Instrument Serif';font-size:46px;line-height:1;padding-bottom:3px}
+.meta{font-size:11px;font-weight:700;letter-spacing:.2em;color:var(--forest);text-align:right;line-height:1.7}
+.meta span{display:block;color:rgba(20,32,28,.5);font-weight:600;letter-spacing:.16em;font-size:10px}
+
+.hero{display:grid;grid-template-columns:520px 1fr;gap:44px;padding:26px 0 22px;position:relative;z-index:2;align-items:center}
+.stage{display:flex;align-items:center;gap:24px}
+.bigmark{width:300px;height:300px;flex:none}
+.bigmark svg{width:100%;height:100%;display:block}
+.darktile{width:152px;height:152px;flex:none;border-radius:28px;background:var(--pine);display:flex;align-items:center;justify-content:center;box-shadow:0 16px 34px -22px rgba(12,43,36,.6)}
+.darktile svg{width:104px;height:104px;display:block}
+.hero-copy .eyebrow{display:flex;align-items:center;gap:10px;font-size:11.5px;font-weight:700;letter-spacing:.2em;color:var(--forest);text-transform:uppercase;margin-bottom:14px}
+.hero-copy .eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--tang);display:block}
+.hero-copy h2{font-family:'Instrument Serif';font-weight:400;font-size:62px;line-height:.96;letter-spacing:-.015em;margin-bottom:14px}
+.hero-copy h2 em{color:var(--forest)}
+.hero-copy p{font-size:15.5px;line-height:1.6;font-weight:500;max-width:54ch;color:#2c3b35}
+.parts{display:flex;gap:22px;margin-top:18px}
+.part{flex:1;border-top:1px solid rgba(20,32,28,.18);padding-top:10px}
+.part b{display:block;font-family:'Instrument Serif';font-weight:400;font-size:23px;color:var(--forest);line-height:1.1;margin-bottom:3px}
+.part span{font-size:11px;font-weight:600;letter-spacing:.03em;color:rgba(20,32,28,.62);line-height:1.45;display:block}
+
+.colors{padding:6px 0 20px;position:relative;z-index:2}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:12px}
+.sec-head h3{font-size:11.5px;font-weight:700;letter-spacing:.2em;color:var(--forest);text-transform:uppercase}
+.sec-head span{font-size:11.5px;color:rgba(20,32,28,.48);font-weight:500}
+.swatches{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.sw{border-radius:12px;overflow:hidden;border:1px solid rgba(20,32,28,.14);background:var(--paperL)}
+.sw .chip{height:68px}
+.sw .info{padding:9px 12px 10px}
+.sw .nm{font-size:12px;font-weight:700;letter-spacing:.02em}
+.sw .hx{font-size:11px;font-weight:600;letter-spacing:.05em;color:rgba(20,32,28,.55);margin-top:2px;display:flex;justify-content:space-between;gap:6px}
+.sw .hx span:last-child{font-weight:500;letter-spacing:.01em;font-size:10px;opacity:.8}
+
+.type{margin-top:auto;padding:18px 0 20px;border-top:1px solid rgba(20,32,28,.18);display:grid;grid-template-columns:1.15fr 1fr;gap:56px;position:relative;z-index:2}
+.type .big{font-family:'Instrument Serif';font-size:76px;line-height:.9;letter-spacing:-.015em}
+.type .big em{color:var(--forest)}
+.type .big i{font-style:italic;color:var(--tang)}
+.type .zh{font-family:'Songti SC';font-weight:900;font-size:78px;line-height:1.03;letter-spacing:.005em;color:var(--ink);white-space:nowrap}
+.type .zh i{font-style:normal;color:var(--tang)}
+.tz-label{font-size:10.5px;font-weight:700;letter-spacing:.18em;color:var(--forest);text-transform:uppercase;margin-bottom:12px}
+.type p{font-size:14px;font-weight:500;line-height:1.55;color:rgba(20,32,28,.7);margin-top:14px;max-width:44ch}
+
+.bottom{display:grid;grid-template-columns:1fr auto;align-items:end;gap:32px;padding-top:16px;border-top:1px solid rgba(20,32,28,.18);position:relative;z-index:2}
+.iconrow{display:flex;align-items:center;gap:22px}
+.ic-card{border-radius:20px;overflow:hidden;box-shadow:0 8px 20px -14px rgba(12,43,36,.45);background:var(--paper)}
+.ic-card img{display:block}
+.favset{display:flex;align-items:flex-end;gap:16px;padding:0 8px}
+.favset figure{display:flex;flex-direction:column;align-items:center;gap:5px}
+.favset img{display:block}
+.favset figcaption{font-size:9px;font-weight:600;letter-spacing:.06em;color:rgba(20,32,28,.5)}
+.notes{text-align:right;font-size:10.5px;line-height:1.7;color:rgba(20,32,28,.58);font-weight:500;letter-spacing:.02em}
+.notes b{color:var(--forest);font-weight:700;letter-spacing:.1em;font-size:10px;text-transform:uppercase}
+</style></head><body>
+<div class="sheet">
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 512 512"><g fill="#0C2B24"><path d="M168 152C158 100 190 50 258 22C238 60 238 92 256 128Z"/><path d="M138 176C132 140 148 110 182 88C176 114 184 134 204 150Z"/></g><circle cx="256" cy="286" r="198" fill="#0C2B24"/><circle cx="256" cy="286" r="173" fill="none" stroke="#D9F36F" stroke-width="5" opacity="0.42"/><path d="M204 406V308C204 264 224 230 256 204C288 230 308 264 308 308V406Z" fill="#D9F36F"/><circle cx="256" cy="340" r="14" fill="#F27649"/></svg>
+      <span class="wm">Waxwing</span>
+    </div>
+    <div class="meta">BRAND SHEET — THE SEALED GATE<span>V1.0 · 2026-12-16 · SEAL IT BEFORE IT LEAVES.</span></div>
+  </header>
+
+  <section class="hero">
+    <div class="stage">
+      <div class="bigmark">
+        <svg viewBox="0 0 512 512"><g fill="#0C2B24"><path d="M168 152C158 100 190 50 258 22C238 60 238 92 256 128Z"/><path d="M138 176C132 140 148 110 182 88C176 114 184 134 204 150Z"/></g><circle cx="256" cy="286" r="198" fill="#0C2B24"/><circle cx="256" cy="286" r="173" fill="none" stroke="#D9F36F" stroke-width="5" opacity="0.42"/><path d="M204 406V308C204 264 224 230 256 204C288 230 308 264 308 308V406Z" fill="#D9F36F"/><circle cx="256" cy="340" r="14" fill="#F27649"/></svg>
+      </div>
+      <div class="darktile">
+        <svg viewBox="0 0 512 512"><g fill="#D9F36F"><path d="M168 152C158 100 190 50 258 22C238 60 238 92 256 128Z"/><path d="M138 176C132 140 148 110 182 88C176 114 184 134 204 150Z"/></g><circle cx="256" cy="286" r="198" fill="#D9F36F"/><circle cx="256" cy="286" r="173" fill="none" stroke="#0C2B24" stroke-width="5" opacity="0.24"/><path d="M204 406V308C204 264 224 230 256 204C288 230 308 264 308 308V406Z" fill="#0C2B24"/><circle cx="256" cy="340" r="14" fill="#F27649"/></svg>
+      </div>
+    </div>
+    <div class="hero-copy">
+      <div class="eyebrow"><i></i>BRAND ESSENTIALS — 01</div>
+      <h2>The Sealed <em>Gate</em></h2>
+      <p>A wax-seal roundel, a swept waxwing crest, and a pointed postern gate with one tangerine
+        wax drop inside. Quiet, warm and editorial — the mark says “sealed by hand” before it says
+        “encrypted”. At 16 px it is a dark seal with a light door and a single warm dot.</p>
+      <div class="parts">
+        <div class="part"><b>Wax seal</b><span>privacy, intent, craft — the deep-pine roundel &amp; lime rim</span></div>
+        <div class="part"><b>Waxwing</b><span>the bird — a swept two-feather crest breaking the rim</span></div>
+        <div class="part"><b>Postern gate</b><span>the threshold — a pointed lime arch with a wax drop / keyhole</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="colors">
+    <div class="sec-head"><h3>Colour</h3><span>paper, pine and ink do the work; lime is the light; tangerine is the wax — one accent per composition</span></div>
+    <div class="swatches">
+      <div class="sw"><div class="chip" style="background:#F4F0E4"></div><div class="info"><div class="nm">Paper</div><div class="hx"><span>#F4F0E4</span><span>base</span></div></div></div>
+      <div class="sw"><div class="chip" style="background:#14201C"></div><div class="info"><div class="nm">Ink</div><div class="hx"><span>#14201C</span><span>14.7 : 1</span></div></div></div>
+      <div class="sw"><div class="chip" style="background:#14473B"></div><div class="info"><div class="nm">Forest</div><div class="hx"><span>#14473B</span><span>9.2 : 1</span></div></div></div>
+      <div class="sw"><div class="chip" style="background:#0C2B24"></div><div class="info"><div class="nm">Deep pine</div><div class="hx"><span>#0C2B24</span><span>13.3 : 1</span></div></div></div>
+      <div class="sw"><div class="chip" style="background:#D9F36F"></div><div class="info"><div class="nm">Lime</div><div class="hx"><span>#D9F36F</span><span>12.3 : 1 on pine</span></div></div></div>
+      <div class="sw"><div class="chip" style="background:#F27649"></div><div class="info"><div class="nm">Tangerine</div><div class="hx"><span>#F27649</span><span>accent only</span></div></div></div>
+    </div>
+  </section>
+
+  <section class="type">
+    <div>
+      <div class="tz-label">Display — Instrument Serif 400 / italic</div>
+      <div class="big">Seal it<br>before it<br><em>leaves</em><i>.</i></div>
+    </div>
+    <div>
+      <div class="tz-label">中文展示 — Songti SC 900 · UI — Manrope / PingFang SC</div>
+      <div class="zh">封好，<br>再发送<i>。</i></div>
+      <p>Wordmark: Waxwing, Instrument Serif 400. Microtype: Manrope 600–700, tracked .16–.20 em.
+        Chinese echo: Songti SC 900 display with an orange full stop; PingFang SC 600 interface.</p>
+    </div>
+  </section>
+
+  <section class="bottom">
+    <div class="iconrow">
+      <div class="ic-card"><img src="../../icon-192.png" width="88" height="88" alt=""></div>
+      <div class="ic-card"><img src="../../apple-touch-icon.png" width="76" height="76" alt=""></div>
+      <div class="favset">
+        <figure><img src="../../favicon.svg" width="48" height="48" alt=""><figcaption>48</figcaption></figure>
+        <figure><img src="../../favicon.svg" width="32" height="32" alt=""><figcaption>32</figcaption></figure>
+        <figure><img src="../../favicon.svg" width="16" height="16" alt=""><figcaption>16</figcaption></figure>
+      </div>
+    </div>
+    <div class="notes">
+      <b>Waxwing brand · v1.0</b><br>
+      Mark, favicon, app icons &amp; OG cards — original artwork. Instrument Serif &amp; Manrope: SIL OFL 1.1.<br>
+      Full specs, geometry &amp; inline SVG: <span style="color:var(--forest);font-weight:600">public/brand/palette.md</span>
+    </div>
+  </section>
+  <div class="grain"></div>
+</div>
+</body></html>

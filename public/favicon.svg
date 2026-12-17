@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="9 6 494 494" width="64" height="64" role="img" aria-label="Waxwing">
+  <!-- Tight-cropped seal for 16px favicons: crest + deep pine roundel + lime arched gate + tangerine drop. -->
+  <g fill="#0C2B24">
+    <path d="M168 152C158 100 190 50 258 22C238 60 238 92 256 128Z"/>
+    <path d="M138 176C132 140 148 110 182 88C176 114 184 134 204 150Z"/>
+    <circle cx="256" cy="286" r="198"/>
+  </g>
+  <circle cx="256" cy="286" r="173" fill="none" stroke="#D9F36F" stroke-width="6" opacity="0.45"/>
+  <path d="M204 406V308C204 264 224 230 256 204C288 230 308 264 308 308V406Z" fill="#D9F36F"/>
+  <circle cx="256" cy="340" r="15" fill="#F27649"/>
+</svg>

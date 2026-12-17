@@ -1,0 +1,70 @@
+# Waxwing — Cloudflare Pages response headers
+# Docs: https://developers.cloudflare.com/pages/configuration/headers/
+#
+# Waxwing is a static, client-side-only app. No third-party origins are allowed
+# anywhere: fonts, scripts, styles, images and data all come from this origin.
+# Rules below are inherited and merged; only /assets/* and the exact paths that
+# need a cache policy set Cache-Control, so no rule joins conflicting values.
+#
+# Placeholder production domain: https://waxwing.pages.dev. The CSP uses 'self'
+# rather than a host name, so it keeps working on a custom domain; update any
+# absolute URLs in other files if the domain changes.
+#
+# Note on CSP and JSON-LD: <script type="application/ld+json"> is a
+# non-executable data block, not an inline script, so script-src 'self' permits
+# it without 'unsafe-inline'. Verified in Chrome (the block stays in the DOM and
+# no securitypolicyviolation fires). Inline style ATTRIBUTES (React style={{}})
+# do need 'unsafe-inline' in style-src; that is the only inline allowance here.
+# If you ever add an executable inline <script>, do not open script-src: move
+# the code to a bundled module or add its SHA-256 hash instead.
+
+/*
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Permissions-Policy: accelerometer=(), autoplay=(), camera=(), display-capture=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), midi=(), payment=(), serial=(), usb=(), xr-spatial-tracking=(), clipboard-read=(self), clipboard-write=(self)
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; frame-src 'none'; form-action 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; child-src 'self' blob:; manifest-src 'self'; upgrade-insecure-requests
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
+  X-Permitted-Cross-Domain-Policies: none
+
+# Vite emits content-hashed filenames under /assets, so they can be cached forever.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# HTML entry points must revalidate so deploys and copy changes go live promptly.
+/
+  Cache-Control: public, max-age=0, must-revalidate
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+/zh
+  Cache-Control: public, max-age=0, must-revalidate
+/zh/
+  Cache-Control: public, max-age=0, must-revalidate
+/zh/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+# PWA manifest: explicit MIME type, short cache.
+/site.webmanifest
+  Content-Type: application/manifest+json; charset=utf-8
+  Cache-Control: public, max-age=3600
+
+# Plain-text AI/SEO files: explicit type, short cache.
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=3600
+/llms-full.txt
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=3600
+
+# Keep the service worker (if vite-plugin-pwa is enabled) revalidating.
+/sw.js
+  Cache-Control: no-cache
+
+# Keep branch preview deployments out of search indexes. This pattern matches
+# preview hosts such as abc123.waxwing.pages.dev only, never the bare project
+# host waxwing.pages.dev or a custom domain. Remove if previews should be
+# indexable. The production host stays fully indexable (robots.txt allows all).
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex

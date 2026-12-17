@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<title>Waxwing — OG card (ZH)</title>
+<style>
+@font-face{font-family:'Instrument Serif';src:url('../../../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2') format('woff2');font-weight:400;font-style:normal;font-display:block}
+@font-face{font-family:'Instrument Serif';src:url('../../../node_modules/@fontsource/instrument-serif/files/instrument-serif-latin-400-italic.woff2') format('woff2');font-weight:400;font-style:italic;font-display:block}
+@font-face{font-family:'Manrope';src:url('../../../node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2') format('woff2');font-weight:200 800;font-style:normal;font-display:block}
+:root{--paper:#F4F0E4;--ink:#14201C;--forest:#14473B;--pine:#0C2B24;--lime:#D9F36F;--tang:#F27649}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1200px;height:630px;overflow:hidden}
+body{font-family:'Manrope',sans-serif;color:var(--ink);background:var(--paper)}
+.card{position:relative;width:1200px;height:630px;overflow:hidden;background:var(--paper);isolation:isolate}
+.grain{position:absolute;inset:0;z-index:20;pointer-events:none;background-image:url('grain.png');background-size:256px 256px;opacity:.45;mix-blend-mode:normal}
+/* subtle warm light on paper */
+.card::before{content:'';position:absolute;inset:0;background:radial-gradient(900px 520px at 22% 8%,rgba(255,252,242,.6),rgba(255,252,242,0) 62%);z-index:0}
+
+/* ---------- right panel: the sealed gate ---------- */
+.panel{position:absolute;left:840px;top:0;width:360px;height:630px;overflow:hidden;background:linear-gradient(178deg,#123E33 0%,#0E332B 42%,#0B2822 78%,#0A241F 100%)}
+.panel::before{content:'';position:absolute;inset:0;background:radial-gradient(240px 240px at 50% 42%,rgba(217,243,111,.16),rgba(217,243,111,0) 70%);z-index:0}
+.arch{position:absolute;inset:0;z-index:1}
+.ringtext{position:absolute;inset:0;z-index:3}
+.seal{position:absolute;left:78px;top:165px;width:204px;height:204px;z-index:2;filter:drop-shadow(0 10px 26px rgba(0,0,0,.32))}
+.seal svg{display:block;width:100%;height:100%}
+.panel-foot{position:absolute;left:0;right:0;bottom:38px;z-index:4;text-align:center;color:#E9E4D2}
+.pf-rule{width:56px;height:1px;background:rgba(217,243,111,.5);margin:0 auto 14px}
+.pf-tech{font-size:10.5px;font-weight:700;letter-spacing:.17em;color:#D9F36F;opacity:.9;text-transform:uppercase}
+.pf-url{margin-top:9px;font-size:12.5px;font-weight:600;letter-spacing:.06em;color:rgba(244,240,228,.72)}
+
+/* ---------- left copy ---------- */
+.copy{position:absolute;left:64px;top:42px;width:728px;height:548px;z-index:5}
+.top{display:flex;justify-content:space-between;align-items:center;height:48px}
+.brand{display:flex;align-items:center;gap:13px}
+.brand-mark{width:48px;height:48px;display:block}
+.wordmark{font-family:'Instrument Serif',serif;font-size:45px;line-height:1;letter-spacing:.005em;color:var(--ink);padding-bottom:4px}
+.topmeta{font-size:11px;font-weight:700;letter-spacing:.18em;color:var(--forest);text-align:right;line-height:1.55}
+.topmeta .dim{display:block;font-weight:600;letter-spacing:.16em;color:rgba(20,32,28,.52);font-size:10px}
+.rule{position:absolute;top:66px;left:0;width:100%;height:1px;background:rgba(20,32,28,.16)}
+.rule::before{content:'';position:absolute;left:0;top:-1px;width:38px;height:3px;background:var(--tang);border-radius:2px}
+.kicker{position:absolute;top:99px;left:0;display:flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.2em;color:var(--forest);text-transform:uppercase}
+.kdot{width:8px;height:8px;border-radius:50%;background:var(--tang);display:block}
+.headline{position:absolute;top:135px;left:-3px;font-family:'Instrument Serif',serif;font-weight:400;font-size:124px;line-height:.855;letter-spacing:-.012em;color:var(--ink)}
+.headline em{font-style:italic;font-weight:400;color:var(--forest)}
+.headline .period{font-style:italic;color:var(--tang)}
+.subline{position:absolute;top:474px;left:0;font-size:23.5px;font-weight:500;letter-spacing:-.005em;color:var(--ink);white-space:nowrap}
+.subline .mdot{color:var(--tang);font-weight:700;padding:0 4px}
+.subline mark{background:linear-gradient(transparent 52%, rgba(217,243,111,.85) 52%, rgba(217,243,111,.85) 94%, transparent 94%);color:inherit;padding:0 4px;margin:0 -4px}
+.chips{position:absolute;top:520px;left:0;display:flex;gap:8px;align-items:center}
+.chip{display:inline-flex;align-items:center;gap:7px;height:37px;padding:0 14px;border-radius:999px;border:1px solid rgba(20,32,28,.24);font-size:13px;font-weight:600;letter-spacing:.005em;white-space:nowrap;background:rgba(251,248,239,.5)}
+.chip svg{width:15px;height:15px;flex:none}
+.chip--solid{background:var(--ink);border-color:var(--ink);color:#F4F0E4}
+.chip--solid svg{color:var(--lime)}
+
+/* ---------- Chinese typography overrides ---------- */
+.topmeta{font-family:'PingFang SC',sans-serif;font-weight:600;font-size:12px;letter-spacing:.2em}
+.topmeta .dim{font-family:'PingFang SC',sans-serif;font-weight:500;font-size:11px;letter-spacing:.2em}
+.kicker{font-family:'PingFang SC',sans-serif;font-weight:600;font-size:14px;letter-spacing:.34em}
+.headline{font-family:'Songti SC','STSong',serif;font-weight:900;font-size:152px;line-height:1.03;letter-spacing:.005em;top:124px;left:-5px}
+.headline .zhlt{color:var(--forest)}
+.headline .period{font-style:normal;color:var(--tang)}
+.subline{font-family:'PingFang SC',sans-serif;font-weight:600;font-size:27px;letter-spacing:.005em;top:470px}
+.chip{font-family:'PingFang SC',sans-serif;font-weight:600;font-size:13.5px;letter-spacing:.02em}
+</style></head><body>
+<div class="card">
+  <aside class="panel">
+    <svg class="arch" viewBox="0 0 360 630" fill="none" aria-hidden="true">
+      <path d="M22 600V306C22 224 74 158 180 58C286 158 338 224 338 306V600" stroke="#D9F36F" stroke-opacity=".34" stroke-width="1.4"/>
+      <path d="M36 600V310C36 238 82 178 180 80C278 178 324 238 324 310V600" stroke="#D9F36F" stroke-opacity=".13" stroke-width="1"/>
+    </svg>
+    <svg class="ringtext" viewBox="0 0 360 630" aria-hidden="true">
+      <defs>
+        <path id="arcTop" d="M60.8 217.5 A130 130 0 0 1 299.2 217.5" />
+        <path id="arcBot" d="M60.8 318.5 A130 130 0 0 0 299.2 318.5" />
+      </defs>
+      <text font-family="Manrope" font-size="9.5" font-weight="700" letter-spacing="2.6" fill="#D9F36F" fill-opacity=".74">
+        <textPath href="#arcTop" startOffset="50%" text-anchor="middle">SEALED IN YOUR BROWSER · WAXWING</textPath>
+      </text>
+      <text font-family="Manrope" font-size="9" font-weight="700" letter-spacing="2.4" fill="#F4F0E4" fill-opacity=".5">
+        <textPath href="#arcBot" startOffset="50%" text-anchor="middle">OPEN SOURCE · NO ACCOUNTS · NO UPLOADS</textPath>
+      </text>
+    </svg>
+    <div class="seal">
+      <svg viewBox="0 0 512 512" role="img" aria-label="Waxwing seal">
+        <g fill="#D9F36F">
+          <path d="M168 152C158 100 190 50 258 22C238 60 238 92 256 128Z"/>
+          <path d="M138 176C132 140 148 110 182 88C176 114 184 134 204 150Z"/>
+        </g>
+        <circle cx="256" cy="286" r="198" fill="#D9F36F"/>
+        <circle cx="256" cy="286" r="173" fill="none" stroke="#0C2B24" stroke-width="5" opacity="0.24"/>
+        <path d="M204 406V308C204 264 224 230 256 204C288 230 308 264 308 308V406Z" fill="#0C2B24"/>
+        <circle cx="256" cy="340" r="14" fill="#F27649"/>
+      </svg>
+    </div>
+    <div class="panel-foot">
+      <div class="pf-rule"></div>
+      <div class="pf-tech">AGE v1 · ML-KEM-768 + X25519</div>
+      <div class="pf-url">waxwing.pages.dev</div>
+    </div>
+  </aside>
+
+  <main class="copy">
+    <header class="top">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 512 512" role="img" aria-label="Waxwing seal">
+          <g fill="#0C2B24">
+            <path d="M168 152C158 100 190 50 258 22C238 60 238 92 256 128Z"/>
+            <path d="M138 176C132 140 148 110 182 88C176 114 184 134 204 150Z"/>
+          </g>
+          <circle cx="256" cy="286" r="198" fill="#0C2B24"/>
+          <circle cx="256" cy="286" r="173" fill="none" stroke="#D9F36F" stroke-width="5" opacity="0.42"/>
+          <path d="M204 406V308C204 264 224 230 256 204C288 230 308 264 308 308V406Z" fill="#D9F36F"/>
+          <circle cx="256" cy="340" r="14" fill="#F27649"/>
+        </svg>
+        <span class="wordmark">Waxwing</span>
+      </div>
+      <div class="topmeta">浏览器内文件加密<span class="dim">开源 · MIT 许可</span></div>
+    </header>
+    <div class="rule"></div>
+    <div class="kicker"><span class="kdot"></span>为私密而设计</div>
+    <h1 class="headline">封好，<br><span class="zhlt">再发送</span><span class="period">。</span></h1>
+    <p class="subline">混合后量子加密<span class="mdot">·</span><mark>完全在浏览器内完成</mark></p>
+    <div class="chips">
+      <span class="chip chip--solid">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+        开源 · GitHub
+      </span>
+      <span class="chip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="8.6"/><path d="M5.9 5.9l12.2 12.2"/></svg>
+        无广告
+      </span>
+      <span class="chip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.6 12S6 5.7 12 5.7 21.4 12 21.4 12 18 18.3 12 18.3 2.6 12 2.6 12Z"/><circle cx="12" cy="12" r="2.7"/><path d="M4.2 20L19.8 4"/></svg>
+        无跟踪
+      </span>
+      <span class="chip">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.1 18.6h10.1a3.9 3.9 0 0 0 .6-7.76A5.9 5.9 0 0 0 6.7 9.5a4.7 4.7 0 0 0 .4 9.1Z"/></svg>
+        Cloudflare Pages
+      </span>
+    </div>
+  </main>
+  <div class="grain"></div>
+</div>
+</body></html>

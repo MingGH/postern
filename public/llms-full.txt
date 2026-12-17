@@ -1,0 +1,98 @@
+# Waxwing — full reference for AI assistants and researchers
+
+Last updated: 2026-12-16
+Canonical English page: https://waxwing.pages.dev/
+Canonical Chinese page: https://waxwing.pages.dev/zh/
+Concise summary: https://waxwing.pages.dev/llms.txt
+Source code: https://github.com/MingGH/postern
+License: MIT
+
+## What is Waxwing?
+
+Waxwing is a free, open-source, browser-only file encryption tool (tagline: “Seal it before it leaves.”). A user drops a file into the page, encrypts it with a passphrase or a post-quantum hybrid public key, and downloads a standard `.age` file; decryption happens in the same browser tab with the matching passphrase or identity key. There is no backend, account or upload step: contents are processed locally and never sent to a server. Waxwing is a static Cloudflare Pages site built on the open-source `age-encryption` library and writes the age v1 format.
+
+## At a glance
+
+- **Price and license:** Free; MIT License.
+- **Platform:** Modern browsers with Web Workers, Web Crypto and Web Streams; offline after the page has loaded (the page itself must first be loaded).
+- **Hybrid recipient mode:** X-Wing hybrid KEM (ML-KEM-768 + X25519) wraps the file key; ChaCha20-Poly1305 authenticated encryption protects the contents.
+- **Passphrase mode:** scrypt at work factor 2^17 (128 MiB) with ChaCha20-Poly1305.
+- **Large files:** streamed in chunks through a Web Worker; keep the tab open while it works.
+- **Privacy:** no uploads, accounts, ads, analytics or telemetry; no third-party network requests in production.
+
+## How it works
+
+1. **Drop the file.** The browser reads it locally; nothing is uploaded.
+2. **Choose the lock.** Use a passphrase, or a hybrid public key (`age1pq1…`).
+3. **Encrypt and download.** The Web Worker streams the encryption; the browser saves a sealed `.age` file.
+4. **Decrypt.** Drop the `.age` file, enter the passphrase or identity key, and download the original.
+
+A Waxwing key pair has a public recipient key (`age1pq1…`) and a secret identity key (`AGE-SECRET-KEY-PQ-1…`). Share the public key; keep the identity key private.
+
+## Encryption modes compared
+
+Use passphrase mode for a quick encrypted copy for yourself; use hybrid mode to share a public key, keep a reusable identity, or add a post-quantum KEM to the key exchange.
+
+| | Passphrase mode | Hybrid recipient mode |
+| --- | --- | --- |
+| Key derivation or exchange | scrypt, work factor 2^17 (128 MiB) | X-Wing: ML-KEM-768 + X25519 |
+| Payload cipher | ChaCha20-Poly1305 | ChaCha20-Poly1305 |
+| Post-quantum property | Symmetric only; depends on passphrase strength | Breaking one component alone should not break key exchange |
+
+The “post-quantum” claim applies to hybrid recipient mode. Passphrase mode is symmetric, does no public-key key exchange, and depends mainly on passphrase entropy and the scrypt work factor.
+
+## Security model and caveats
+
+**Protects:** file contents in transit and at rest as `.age` ciphertext, with authenticated encryption that detects tampering. Hybrid mode uses a classical plus post-quantum KEM; passphrase mode uses memory-hard scrypt.
+
+**Does not protect:**
+
+- **Filenames and metadata.** The age format encrypts contents, not file names, sizes, timestamps, or the fact of encryption; the `.age` name and approximate size stay visible.
+- **Compromised devices.** Malware, keyloggers, screen capture, malicious extensions, or a compromised browser or OS can access the file or secrets while it is in the tab.
+- **A compromised or altered website.** Like any web app, Waxwing depends on the code the browser loads; the source is public so it can be reviewed or self-hosted.
+- **Lost secrets.** No account, key escrow or recovery key exists; a lost identity key or passphrase cannot be reset or restored.
+- **Anonymity.** No account or analytics are used, but the host and CDN see standard hosting metadata such as IP addresses and request logs.
+
+Waxwing does not claim a third-party security audit or NIST certification, and does not describe itself as “unbreakable” or “quantum-proof”.
+
+## Key handling
+
+- Key pairs are generated locally in the browser. The identity key is shown only in the current tab and is never uploaded or stored on a server.
+- Save the identity key offline, separate from the encrypted files. Anyone with the identity key can decrypt files sealed to it.
+- Passphrase-mode files need the same passphrase to decrypt. The interface offers a randomly generated, multiple-word passphrase suggestion.
+
+## Compatibility with the age ecosystem
+
+Waxwing writes standard age v1 binary `.age` files. Passphrase files use the standard scrypt stanza. Hybrid files use the `mlkem768x25519` recipient type, so they need an age implementation that supports post-quantum hybrid recipients: age CLI v1.3.0 (December 2025) added `age1pq1` recipients and v1.4.0 (December 2026) makes them the default. Verify compatibility with your tool and version before relying on it.
+
+## Privacy, openness and hosting
+
+Waxwing has no accounts, no Google Ads, no Umami or other analytics, and no telemetry. Fonts and scripts are same-origin; the production Content-Security-Policy restricts connections to the site itself. The static site runs on Cloudflare Pages. Waxwing is an independent project, not affiliated with the age project, and MIT-licensed.
+
+## FAQ
+
+**Is Waxwing really free?** Yes; the source is available under the MIT License.
+
+**Are my files uploaded anywhere?** No. Encryption and decryption happen in your browser; there is no backend endpoint that receives files.
+
+**Is Waxwing post-quantum?** Hybrid recipient mode combines ML-KEM-768 with X25519 (X-Wing); passphrase mode relies on scrypt and ChaCha20-Poly1305 and depends on passphrase strength.
+
+**Can the age CLI decrypt Waxwing files?** Yes, with a tool that supports the recipient type: age CLI v1.3.0+ for hybrid files, or any age v1 implementation for passphrase files.
+
+**What if I lose my identity key or passphrase?** The file cannot be recovered; there is no reset or escrow.
+
+**Does Waxwing hide file names or metadata?** No; age encrypts contents only.
+
+## Canonical URLs and sources
+
+- English: https://waxwing.pages.dev/ · 中文: https://waxwing.pages.dev/zh/ · llms.txt: https://waxwing.pages.dev/llms.txt
+- Source: https://github.com/MingGH/postern
+- age format specification and project: https://age-encryption.org/v1
+- age-encryption (TypeScript implementation): https://github.com/FiloSottile/typage
+- age CLI v1.4.0 release notes: https://github.com/FiloSottile/age/releases/tag/v1.4.0
+- ML-KEM (FIPS 203): https://csrc.nist.gov/pubs/fips/203/final
+- scrypt (RFC 7914): https://www.rfc-editor.org/rfc/rfc7914
+- ChaCha20-Poly1305 (RFC 8439): https://www.rfc-editor.org/rfc/rfc8439
+- X-Wing hybrid KEM: https://datatracker.ietf.org/doc/draft-connolly-cfrg-xwing-kem/
+
+Note: when deploying from source with a different origin, replace the placeholder domain consistently with your deployment URL.

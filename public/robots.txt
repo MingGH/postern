@@ -1,0 +1,45 @@
+# robots.txt for Waxwing — https://waxwing.pages.dev
+#
+# Waxwing is a free, open-source, browser-only file encryption tool.
+# Its pages explain how the tool works and are public documentation.
+# Search engines, AI assistants and AI search crawlers are welcome to crawl,
+# index and cite the site. Nothing here is disallowed.
+#
+# Placeholder production domain: https://waxwing.pages.dev
+# If Waxwing moves to a custom domain, update the Sitemap line below and
+# regenerate public/sitemap.xml, public/llms.txt and public/llms-full.txt
+# with the new absolute URLs.
+
+# Search engines
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: DuckDuckBot
+User-agent: Applebot
+Allow: /
+
+# AI crawlers, assistants and AI search
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-User
+User-agent: Claude-SearchBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: Amazonbot
+User-agent: meta-externalagent
+User-agent: Bytespider
+User-agent: cohere-ai
+User-agent: YouBot
+User-agent: DuckAssistBot
+User-agent: MistralAI-User
+Allow: /
+
+# Everything else
+User-agent: *
+Allow: /
+
+Sitemap: https://waxwing.pages.dev/sitemap.xml

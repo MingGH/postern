@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="ww-mark-title ww-mark-desc">
+  <title id="ww-mark-title">Waxwing seal mark</title>
+  <desc id="ww-mark-desc">A deep pine wax seal with a swept waxwing crest, an inset lime ring, and an arched postern gate holding a tangerine wax drop.</desc>
+  <!-- swept waxwing crest -->
+  <g fill="#0C2B24">
+    <path d="M168 152C158 100 190 50 258 22C238 60 238 92 256 128Z"/>
+    <path d="M138 176C132 140 148 110 182 88C176 114 184 134 204 150Z"/>
+  </g>
+  <!-- wax seal roundel -->
+  <circle cx="256" cy="286" r="198" fill="#0C2B24"/>
+  <!-- embossed seal rim -->
+  <circle cx="256" cy="286" r="173" fill="none" stroke="#D9F36F" stroke-width="5" opacity="0.42"/>
+  <!-- arched postern gate -->
+  <path d="M204 406V308C204 264 224 230 256 204C288 230 308 264 308 308V406Z" fill="#D9F36F"/>
+  <!-- tangerine wax drop / keyhole -->
+  <circle cx="256" cy="340" r="14" fill="#F27649"/>
+</svg>

@@ -1,0 +1,195 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://waxwing.pages.dev/#organization",
+      "name": "Waxwing",
+      "url": "https://waxwing.pages.dev/",
+      "description": "Waxwing is an independent, open-source project building a free, browser-only file encryption tool.",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://waxwing.pages.dev/icon-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "sameAs": [
+        "https://github.com/MingGH/postern"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://waxwing.pages.dev/#website",
+      "url": "https://waxwing.pages.dev/",
+      "name": "Waxwing",
+      "description": "Free, open-source, browser-only file encryption with post-quantum hybrid keys or a passphrase.",
+      "inLanguage": [
+        "en",
+        "zh-CN"
+      ],
+      "publisher": {
+        "@id": "https://waxwing.pages.dev/#organization"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://waxwing.pages.dev/#software",
+      "name": "Waxwing",
+      "url": "https://waxwing.pages.dev/",
+      "description": "Waxwing is a free, open-source, browser-only file encryption tool. Seal files with age v1 encryption using a passphrase or a post-quantum hybrid key (ML-KEM-768 + X25519); files are encrypted on your device and never uploaded.",
+      "applicationCategory": "SecurityApplication",
+      "applicationSubCategory": "File Encryption",
+      "operatingSystem": "Any modern browser on Windows, macOS, Linux, Android, or iOS",
+      "browserRequirements": "Requires JavaScript and support for Web Workers, Web Crypto and Web Streams.",
+      "isAccessibleForFree": true,
+      "license": "https://opensource.org/license/mit",
+      "image": "https://waxwing.pages.dev/og-image.png",
+      "screenshot": "https://waxwing.pages.dev/og-image.png",
+      "featureList": [
+        "Browser-only file encryption; files are never uploaded",
+        "Hybrid post-quantum recipient mode: ML-KEM-768 + X25519 (X-Wing) key exchange with ChaCha20-Poly1305 authenticated encryption",
+        "Passphrase mode: scrypt key derivation (work factor 2^17, 128 MiB) with ChaCha20-Poly1305 authenticated encryption",
+        "Streaming encryption and decryption for large files",
+        "Standard age v1 (.age) output; hybrid files need an age implementation that supports the mlkem768x25519 recipient type",
+        "No accounts, no ads, no analytics or telemetry",
+        "Open source under the MIT License"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "author": {
+        "@id": "https://waxwing.pages.dev/#organization"
+      },
+      "publisher": {
+        "@id": "https://waxwing.pages.dev/#organization"
+      },
+      "sameAs": [
+        "https://github.com/MingGH/postern"
+      ],
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://waxwing.pages.dev/#webpage",
+      "url": "https://waxwing.pages.dev/",
+      "name": "Waxwing — Post-Quantum File Encryption in Your Browser",
+      "description": "Free, open-source file encryption in your browser. Seal files with post-quantum hybrid keys or a passphrase — no uploads, accounts, ads, or tracking.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://waxwing.pages.dev/#website"
+      },
+      "about": {
+        "@id": "https://waxwing.pages.dev/#software"
+      },
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://waxwing.pages.dev/og-image.png",
+        "width": 1200,
+        "height": 630
+      }
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://waxwing.pages.dev/#howto",
+      "name": "How to encrypt a file in your browser with Waxwing",
+      "description": "Seal a file locally with a passphrase or a post-quantum hybrid public key and download a .age file. No upload or account is required.",
+      "inLanguage": "en",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Drop the file",
+          "text": "Your file is read by this tab and nowhere else. There is no upload endpoint for it to call home to."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Choose your lock",
+          "text": "A strong passphrase for quick local sealing, or a post-quantum hybrid key for sharing."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Save the sealed copy",
+          "text": "Download the .age file. Then keep your passphrase — or your identity key — somewhere safe."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://waxwing.pages.dev/#faq",
+      "inLanguage": "en",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does my file get uploaded to a server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Waxwing is a static webpage. Encryption runs in a Web Worker inside your browser and the result is produced as a local download. There is no backend endpoint, no account system and no telemetry."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What encryption does Waxwing use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Waxwing writes standard age v1 files. Hybrid public-key mode encapsulates a fresh content key with X-Wing — ML-KEM-768 (NIST FIPS 203) combined with X25519 — then encrypts the file with ChaCha20-Poly1305. Passphrase mode derives its key with scrypt at work factor 2^17 and uses the same authenticated encryption."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Passphrase or hybrid key — which should I choose?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For a quick encrypted copy for yourself, a strong random passphrase is the simplest choice; symmetric encryption does not need a quantum-vulnerable key exchange. Use hybrid mode when you want to share a public key, keep a reusable identity, or hedge against future quantum computers with a classical plus post-quantum KEM."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How should I store my identity key or passphrase?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Download the identity key file, keep at least one backup somewhere offline — a password manager or encrypted drive — and never put it in the same place as the encrypted files. Waxwing never stores a copy. If you lose your identity key or passphrase, the file cannot be recovered by anyone."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can the age CLI decrypt Waxwing files?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Waxwing emits standard age v1 files. Use a current age CLI that supports post-quantum hybrid recipients (age 1.3 or newer; 1.4+ recommended) with the matching identity key. Files sealed with a passphrase work with age’s passphrase decryption as well."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does Waxwing not protect?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Waxwing encrypts file contents. It does not hide filenames, file sizes, timestamps, or the fact that you visited this site. It also cannot protect you from a compromised browser, extension or operating system, or from losing your own key. Use a trustworthy device and store keys offline."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is it really free, open source and tracker-free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. The source is on GitHub under the MIT License. There are no Google Ads, no Umami or other analytics, no accounts and no cookies. The site is a static build hosted on Cloudflare Pages."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use Waxwing offline?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "After the page has loaded, all sealing and opening happens locally and the network is not needed. The page itself still has to be loaded from somewhere first — a static host such as Cloudflare Pages or your own copy."
+          }
+        }
+      ]
+    }
+  ]
+}

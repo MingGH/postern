@@ -1,0 +1,195 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://waxwing.pages.dev/#organization",
+      "name": "Waxwing",
+      "url": "https://waxwing.pages.dev/",
+      "description": "Waxwing 是一个独立、开源的项目，致力于打造免费、仅在浏览器中运行的文件加密工具。",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://waxwing.pages.dev/icon-512.png",
+        "width": 512,
+        "height": 512
+      },
+      "sameAs": [
+        "https://github.com/MingGH/postern"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://waxwing.pages.dev/#website",
+      "url": "https://waxwing.pages.dev/",
+      "name": "Waxwing",
+      "description": "免费、开源、仅在浏览器中运行的加密工具，支持后量子混合密钥或口令。",
+      "inLanguage": [
+        "en",
+        "zh-CN"
+      ],
+      "publisher": {
+        "@id": "https://waxwing.pages.dev/#organization"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://waxwing.pages.dev/#software",
+      "name": "Waxwing",
+      "url": "https://waxwing.pages.dev/zh/",
+      "description": "Waxwing 是一款免费、开源的浏览器端文件加密工具。支持使用口令或后量子混合公钥（ML-KEM-768 + X25519）以 age v1 格式封存文件；文件在你的设备上加密，不会被上传。",
+      "applicationCategory": "SecurityApplication",
+      "applicationSubCategory": "文件加密",
+      "operatingSystem": "Windows、macOS、Linux、Android 或 iOS 上的现代浏览器",
+      "browserRequirements": "需要 JavaScript，以及 Web Workers、Web Crypto 和 Web Streams 支持。",
+      "isAccessibleForFree": true,
+      "license": "https://opensource.org/license/mit",
+      "image": "https://waxwing.pages.dev/og-image-zh.png",
+      "screenshot": "https://waxwing.pages.dev/og-image-zh.png",
+      "featureList": [
+        "浏览器本地文件加密，文件不会被上传",
+        "后量子混合公钥模式：ML-KEM-768 + X25519（X-Wing）混合 KEM，配合 ChaCha20-Poly1305 认证加密",
+        "口令模式：scrypt 密钥派生（工作因子 2^17，128 MiB），配合 ChaCha20-Poly1305 认证加密",
+        "支持大文件流式加密与解密",
+        "输出标准 age v1（.age）文件；混合加密文件需支持 mlkem768x25519 收件人类型的 age 实现",
+        "无账号、无广告、无统计分析或遥测",
+        "MIT 许可证开源"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "author": {
+        "@id": "https://waxwing.pages.dev/#organization"
+      },
+      "publisher": {
+        "@id": "https://waxwing.pages.dev/#organization"
+      },
+      "sameAs": [
+        "https://github.com/MingGH/postern"
+      ],
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://waxwing.pages.dev/zh/#webpage",
+      "url": "https://waxwing.pages.dev/zh/",
+      "name": "Waxwing — 浏览器端后量子文件加密，文件不上传",
+      "description": "封好，再发送。免费开源的浏览器端文件加密：支持混合后量子公钥与口令，文件不上传、无需账号、无广告、无跟踪。",
+      "inLanguage": "zh-CN",
+      "isPartOf": {
+        "@id": "https://waxwing.pages.dev/#website"
+      },
+      "about": {
+        "@id": "https://waxwing.pages.dev/#software"
+      },
+      "datePublished": "2026-12-16",
+      "dateModified": "2026-12-16",
+      "primaryImageOfPage": {
+        "@type": "ImageObject",
+        "url": "https://waxwing.pages.dev/og-image-zh.png",
+        "width": 1200,
+        "height": 630
+      }
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://waxwing.pages.dev/zh/#howto",
+      "name": "如何在浏览器中用 Waxwing 加密文件",
+      "description": "使用口令或后量子混合公钥在本地封存文件并下载 .age 文件，无需上传或注册。",
+      "inLanguage": "zh-CN",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "拖入文件",
+          "text": "你的文件只由这个标签页读取，不会去到任何别的地方。这里根本没有可供它“上传”的接口。"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "选一把锁",
+          "text": "一组强口令，适合快速本地封存；一把后量子混合密钥，适合分享给他人。"
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "保存封存副本",
+          "text": "下载 .age 文件。然后，把口令——或者身份密钥——妥善存到安全的地方。"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://waxwing.pages.dev/zh/#faq",
+      "inLanguage": "zh-CN",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "我的文件会被上传到服务器吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "不会。Waxwing 是一个静态网页。加密在你的浏览器内由 Web Worker 完成，结果直接在本地生成并下载。这里没有后端接口，没有账号系统，也没有遥测。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Waxwing 用的是什么加密？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Waxwing 写出的是标准的 age v1 文件。混合公钥模式会用 X-Wing——由 ML-KEM-768（NIST FIPS 203）与 X25519 组合而成——封装一把全新的内容密钥，再用 ChaCha20-Poly1305 加密文件。口令模式则用 scrypt（工作因子 2^17）派生密钥，并使用同样的认证加密。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "口令还是混合密钥——我该怎么选？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "如果只是想给自己快速做一份加密副本，强随机口令是最简单的选择；对称加密不涉及可能被量子计算机攻破的密钥交换。如果你想分享公钥、保留一把可复用的身份密钥，或者用“经典 + 后量子”的混合 KEM 为未来的量子计算机留一手，就选混合模式。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "身份密钥或口令该怎么保存？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "下载身份密钥文件，至少留一份离线备份——可以放在密码管理器或加密硬盘里——并且不要和加密文件存放在同一处。Waxwing 从不保存副本。一旦丢失身份密钥或口令，任何人都无法恢复这份文件。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "age CLI 能解密 Waxwing 生成的文件吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "能。Waxwing 生成的是标准的 age v1 文件。请使用支持后量子混合收件人的较新版本 age CLI（age 1.3 或更高版本；推荐 1.4+），并搭配对应的身份密钥。用口令封存的文件，同样可以用 age 的口令解密功能打开。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Waxwing 保护不了什么？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Waxwing 加密的是文件内容，不会隐藏文件名、文件大小、时间戳，也不会隐藏你访问过本站这件事。它同样无法保护你免受被入侵的浏览器、扩展程序或操作系统的影响，也无法阻止你自己弄丢密钥。请使用可信的设备，并把密钥离线保存。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "它真的免费、开源、无追踪吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "是的。源码以 MIT License 发布在 GitHub 上。没有 Google Ads，没有 Umami 或其他分析工具，没有账号，也没有 Cookie。整个网站是托管在 Cloudflare Pages 上的静态构建。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Waxwing 可以离线使用吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "页面加载完成之后，所有封存与解封都在本地完成，不需要网络。不过页面本身总得先有个来处——可以是 Cloudflare Pages 这样的静态主机，也可以是你自己的副本。"
+          }
+        }
+      ]
+    }
+  ]
+}
